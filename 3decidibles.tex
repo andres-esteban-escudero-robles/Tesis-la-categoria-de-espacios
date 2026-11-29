@@ -419,8 +419,143 @@ En los siguientes resultados, asumimos que estamos trabajando en una categoría 
 
 \begin{definition}
   En una categoría lextensiva $\catC$ decimos que un morfismo $f\colon A\to B$ es 
-  decidible si es un objeto decidible en $\catC/B$.
+  decidible si es un objeto decidible en $\catC/B$. El producto y coproducto en $\catC/B$
+  es el producto fibrado y coproducto de $\catC$ respectivamente, entonces que $f$ sea decidible
+  se traduce de la siguiente manera:
+  \begin{equation*}
+    \begin{tikzcd}
+      A\ar[bend left=30]{rrd}{\id}\ar[swap,bend right=30]{rdd}{\id}\ar[dashed]{rd}{\delta_f} \\
+      & A\times_BA\ar{r}{p_1}\ar[swap]{d}{p_2} & A\ar{d}{f} & {} & A\ar{r}{\delta_f}\ar[swap]{rd}{f} & A\times_BA\ar{d}{f+g} & \overline{A}\ar{ld}{g}\ar{l}{} \\
+      & A\ar[swap]{r}{f} & B, & {} & {} & B.
+    \end{tikzcd}
+  \end{equation*}
 \end{definition}
+
+\begin{proposition}
+  Todo monomorfismo es decidible.
+\end{proposition}
+\begin{proof}
+  Sea $f\colon A\to B$ un mono en una categoría lextensiva $\catC$, entonces $f$ es subobjeto de $\id\colon B\to B$, el terminal
+  de $\catC/B$.
+\end{proof}
+
+\begin{proposition}[label=prop:morfismoterminaldeci]
+  Un objeto $A$ es decidible si y solo si $!_A\colon A\to1$ es decidible.
+\end{proposition}
+\begin{proof}
+  Es inmediato gracias al isomorfismo $\catC/1\cong\catC$.
+\end{proof}
+
+\begin{proposition}[label=prop:igualadordeci]
+  Si el diagrama
+  \begin{equation*}
+    \begin{tikzcd}
+      X\ar{r}{e} & Y\ar[shift left = 0.3ex]{r}{f}\ar[swap,shift right = 0.3ex]{r}{g} & Z
+    \end{tikzcd}
+  \end{equation*}
+  es un igualador tal que $Z$ es decidible, entonces $X$ es complementado en $\sub(Y)$.
+\end{proposition}
+\begin{proof}
+  Equivalentemente podemos ver a un igualador como un producto fibrado:
+  \begin{equation*}
+    \begin{tikzcd}
+      X\ar{r}{}\ar[swap]{d}{e} & Z\ar{d}{\delta_Z} \\
+      Y\ar[swap]{r}{\langle f,g\rangle } & Z\times Z.
+    \end{tikzcd}
+  \end{equation*}
+  Por \ref{prop:fcomplementos} ya acabamos.
+\end{proof}
+
+\begin{proposition}[label=prop:kernelcomple]
+  Si $f\colon A\to B$ es un morfismo tal que $B$ es decidible, entonces la pareja kernel
+  de $f$, como subobjeto de $A\times A$, es complementada.
+\end{proposition}
+\begin{proof}
+  Sea $P$ con $p_1\colon P\to A$ y $p_1\colon P\to A$ el producto fibrado de $f$ con $f$,
+  entonces
+  \begin{equation*}
+    \begin{tikzcd}
+      P\ar{r}{\langle p_1,p_2\rangle} & A\times A\ar[shift left = 0.3ex]{r}{f\pi_1}\ar[swap,shift right = 0.3ex]{r}{f\pi_2} & B
+    \end{tikzcd}
+  \end{equation*}
+  es un diagrama de igualador y el resultado se sigue de~\ref{prop:igualadordeci}.
+\end{proof}
+
+\begin{proposition}[label=prop:fdecidominio]
+  Dado un morfismo $f\colon A\to B$ decidible, si $B$ es decidible, $A$ debe serlo también.
+\end{proposition}
+\begin{proof}
+  Por~\ref{prop:kernelcomple} $A\times_B A$ es un subobjeto complementado de $A\times A$ y que 
+  $f$ sea decidible implica que $A$ es subobjeto complementado de $A\times_BA$. Así que la composición
+  \begin{equation*}
+    \begin{tikzcd}
+      A\ar{r}{\delta_f} & A\times_BA\ar{r}{\langle p_1,p_2\rangle} & A\times A
+    \end{tikzcd}
+  \end{equation*}
+  es una inclusión de coproducto, además, es igual a $\delta_A$. Por lo tanto, $A$ es decidible.
+\end{proof}
+
+\begin{proposition}[label=prop:decicerradocomp]
+  Los morfismo decidibles son cerrados bajo composición.
+\end{proposition}
+\begin{proof}
+  Se deduce de~\ref{prop:fdecidominio} aplicado a categorías rebanada.
+\end{proof}
+
+\begin{proposition}[label=prop:decidibilidadpf]
+  Dado un morfismo $p\colon E\to B$ cualquiera y $f\colon A\to B$ decidible, $p^*f$ es decidible.
+  La decidibilidad se preserva bajo productos fibrados.
+\end{proposition}
+\begin{proof}
+  El funtor de producto fibrado $p^*$ preserva productos y coproductos finitos~\cite{awodey2006category},
+  por lo que la decidibilidad de $f$ implica la de $p^*f$.
+\end{proof}
+
+\begin{proposition}[label=prop:poyeccdeci]
+  Si $A$ y $B$ son objetos con $B$ decidible, entonces la proyección $A\times B\to A$ es decidible.
+\end{proposition}
+\begin{proof}
+  Tenemos que $B$ es decidible, así que~\ref{prop:morfismoterminaldeci} implica que $B\to 1$ es decidible
+  y como el diagrama
+  \begin{equation*}
+    \begin{tikzcd}
+      A\times B\ar{r}{\pi_B}\ar[swap]{d}{\pi_A} & B\ar{d}{!_B} \\
+      A\ar[swap]{r}{!_A} & 1
+    \end{tikzcd}
+  \end{equation*}
+  es un producto fibrado, por~\ref{prop:decidibilidadpf} $\pi_A$ es decidible.
+\end{proof}
+
+\begin{proposition}[label=prop:prodmorfismosdeci]
+  Sean $f_i\colon A_i\to B_1, i=1,2,$ flechas en $\catC$, si cada $f_i$ es decidible,
+  $f_1\times f_2$ es decidible.
+\end{proposition}
+\begin{proof}
+  Notemos que $f_1\times f_2=(1_{A_1}\times f_2)(f_1\times 1_{A_2})$, pero
+  \begin{equation*}
+    \begin{tikzcd}
+      A_1\times A_2\ar{r}{\pi_{A_1}}\ar[swap]{d}{f_1\times 1_{A_2}} & A_1\ar{d}{f_1} & {} & A_1\times A_2\ar{r}{\pi_{A_2}}\ar[swap]{d}{1_{A_1}\times f_2} & A_2\ar{d}{f_2} \\
+      B_1\times A_2\ar[swap]{r}{\pi_{B_1}} & B_1, & {} & A_1\times B_2\ar[swap]{r}{\pi_{B_2}} & B_2
+    \end{tikzcd}
+  \end{equation*}
+  son productos fibrados, entonces $1_{A_1}\times f_2$ y $f_1\times 1_{A_2}$ son decidibles
+  por~\ref{prop:decidibilidadpf} y se sigue de~\ref{prop:decicerradocomp} que $f_1\times f_2$ es decidible.
+\end{proof}
+
+\begin{proposition}
+  Si $A$ y $B$ son objetos decidibles, entonces $A\times B$ es decidible.
+\end{proposition}
+\begin{proof}
+  En este caso, podemos construir al siguiente diagrama conmutativo:
+  \begin{equation*}
+    \begin{tikzcd}
+      A\ar[swap]{d}{!_A} & A\times B\ar[swap]{l}{\pi_A}\ar{r}{\pi_B}\ar{d}{!_A\times!_B} & B\ar{d}{!_B} \\
+      1 & 1\times1\ar{l}{\cong}\ar[swap]{r}{\cong} & 1.
+    \end{tikzcd}
+  \end{equation*}
+  Luego~\ref{prop:morfismoterminaldeci} y~\ref{prop:prodmorfismosdeci} hacen que $!_A\times!_B$
+  sea decidible. Como $1\cong1\times1$ es decidible, concluimos que $A\times B$ es decidible por~\ref{prop:fdecidominio}.
+\end{proof}
 
 \begin{proposition}
   Un topos es una categoría lextensiva.
