@@ -570,7 +570,7 @@ En los siguientes resultados, asumimos que estamos trabajando en una categoría 
   Sea $\mathcal{E}$ un topos con $(N,o,s)$ un objeto de números naturales, entonces $N$ es un objeto decidible.
 \end{theorem}
 \begin{proof}
-  El plan es ver a $\delta\colon N\to N\times N$ como intersección de subobjetos complementados en $\sub(N\times N)$ (así va la demostración de Johnstone pero hay una más directa con la lógica interna).
+  El plan es ver a $\delta\colon N\to N\times N$ como intersección de subobjetos complementados en $\sub(N\times N)$.
   Primero, en un topos tenemos recursividad con parámetros que nos permite definir a la resta truncada como 
   $\dot{-}\colon N\times N\to N$ tal que $\dot{-}(a,0)=a$ y $\dot{-}(a,n+1)=p(\dot{-}(a,n))$ donde $p$ es el predecesor de~\ref{def:predecesor}.
   Ahora construimos al subobjeto:
@@ -580,8 +580,10 @@ En los siguientes resultados, asumimos que estamos trabajando en una categoría 
       N\times N\ar{r}{\dot{-}} & N,
     \end{tikzcd}
   \end{equation*}
-  que es complementado gracias a que ser complementado es estable bajo productos fibrados. Como $n\dot{-}n=0$ para toda $n$,
-  $\delta$ es subobjeto de $N_1$ y por lo tanto $\delta$ también tiene complemento en $\sub(N\times N)$.
+  que es complementado gracias a \ref{prop:complementosucesor} y \ref{prop:fcomplementos}. En esta demostración 
+  haremos uso de la lógica interna de $\mathcal{E}$ y como un ONN satisface los axiomas de la aritmética de Peano,
+  las demostraciones constructivistas se traducen bien a nuestro contexto. Por ejemplo, la diagonal $\delta$ se 
+  debe factorizar a través de $N_1$ ya que $n\dot{-}n=0$ para toda $n$, por lo que $N$ es subobjeto de $N_1$.
 \end{proof}
 
 \begin{proposition}
