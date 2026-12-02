@@ -319,6 +319,22 @@ En los siguientes resultados, asumimos que estamos trabajando en una categoría 
   Por la universalidad del coproducto, $B\cong B_1+B_2$ con $f^*a_1=b_1$ y $f^*a_2=b_2$.
 \end{proof}
 
+\begin{proposition}[label=prop:interseccioncomplementos]
+  Intersección de subobjetos complementados es un subobjeto complementado.
+\end{proposition}
+\begin{proof}
+  Sean $S$ y $T$ subobjetos complementados de $B$, la intersección es el producto fibrado:
+  \begin{equation*}
+    \begin{tikzcd}
+      S\land T\ar[swap]{d}{}\ar{r}{}\ar[phantom,pos=0.1]{rd}{\lrcorner} & T\ar{d}{} \\
+      S\ar[swap]{r}{} & B.
+    \end{tikzcd}
+  \end{equation*}
+Por~\ref{prop:fcomplementos} existe $C$ subobjeto de $S$ tal que $S\cong(S\land T)+C$.
+En ese caso, $B\cong S+\overline{S}\cong(S\land T)+(C+\overline{S})$, por lo que $S\land T$ es subobjeto complementado de $B$.
+\end{proof}
+
+
 \begin{proposition}[label=prop:subdecidible]
   Los subobjetos de un objeto decidible son decidibles.
 \end{proposition}
@@ -576,14 +592,28 @@ En los siguientes resultados, asumimos que estamos trabajando en una categoría 
   Ahora construimos al subobjeto:
   \begin{equation*}
     \begin{tikzcd}
-      N_1\ar{r}{}\ar[tail]{d}{} & 1\ar{d}{o} \\
+      N_1\ar{r}{}\ar[tail]{d}{}\ar[phantom,pos=0.1]{rd}{\lrcorner} & 1\ar{d}{o} \\
       N\times N\ar{r}{\dot{-}} & N,
     \end{tikzcd}
   \end{equation*}
   que es complementado gracias a \ref{prop:complementosucesor} y \ref{prop:fcomplementos}. En esta demostración 
   haremos uso de la lógica interna de $\mathcal{E}$ y como un ONN satisface los axiomas de la aritmética de Peano,
-  las demostraciones constructivistas se traducen bien a nuestro contexto. Por ejemplo, la diagonal $\delta$ se 
-  debe factorizar a través de $N_1$ ya que $n\dot{-}n=0$ para toda $n$, por lo que $N$ es subobjeto de $N_1$.
+  las demostraciones constructivistas se traducen bien a nuestro contexto \cite{johnstone2002sketches}. Por ejemplo, la diagonal $\delta$ se 
+  debe factorizar a través de $N_1$ gracias a su propiedad universal, ya que $n\dot{-}n=0$ para toda $n$, por lo que $N$ es subobjeto de $N_1$.
+  Similarmente, construimos al subobjeto $N_2$ como el producto fibrado de $o$ con $\dot{-}\langle\pi_2,\pi_1\rangle$ y 
+  de nuevo obtenemos que $N$ es subobjeto de $N_2$. Por lo tanto, $N$ es subobjeto de $N_1\land N_2$. Para mostrar que $N\cong N_1\land N_2$, 
+  basta con mostrar que $N_1\land N_2\leq N$ en $\sub(N\times N)$, es decir, que el subobjeto $(N_1\land N_2)\implies N$ es todo $N\times N$.
+  Sea $N'\rightarrowtail N$ el resultado de aplicar el funtor $\forall_{\pi_1}\colon\sub(N\times N)\to\sub(N)$ a $(N_1\land N_2)\implies N$,
+  entonces
+  \begin{align*}
+    N'=\{m\in N| (\forall n\in N, m\dot{-}n=0=n\dot{-}m)\implies(m=n)\}
+  \end{align*}
+  y procedemos a mostrar que $N'\cong N$ por inducción.
+  Primero, si $0=n\dot{-}0$, como $n\dot{-}0=n$ tenemos que $0=n$ y por lo tanto $o$ se factoriza a través de $N'$. Ahora supongamos que
+  $m\in N'$ y que $s(m)\dot{-}n=0=n\dot{-}s(m)$, entonces $s(m)\dot{-}n=0$ implica que $n$ debe ser un sucesor, digamos $n=s(k)$,
+  pero $s(m)\dot{-}s(k)=0$ implica que $m\dot{-}k=0$ y por hipótesis de inducción $m=k$, así que $n=s(m)$. 
+  De esta manera,~\ref{prop:interseccioncomplementos} nos da que $\delta\colon N\to N\times N$ es un subobjeto 
+  complementado de $N\times N$ y por lo tanto $N$ es decidible.
 \end{proof}
 
 \begin{proposition}
