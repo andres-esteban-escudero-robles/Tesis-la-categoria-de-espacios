@@ -56,112 +56,6 @@ equivalente a $\con$ como categoría?? \cite{lawvere1964elementary}.
 
 
 
-\section{Objeto de Números Naturales}
-\begin{definition}
-  Un objeto de números naturales (ONN) en una categoría con objeto terminal, es una tercia $(N,o,s)$
-  donde $N$ es un objeto de la categoría, $o\colon 1\to N$ y $s\colon N\to N$ son morfismos tales que para todo
-  objeto $A$ y morfismos $a\colon 1\to A$ y $g\colon A\to A$ existe un único morfismo $f\colon N\to A$ tal que
-  el siguiente diagrama conmuta:
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{o}\ar[swap]{rd}{a} & N\ar{d}{f}\ar{r}{s} & N\ar{d}{f} \\
-      & A\ar[swap]{r}{g} & A.
-    \end{tikzcd}
-  \end{equation*}
-\end{definition}
-
-Intuitivamente, la flecha $o$ de la definición señala al cero y $s$ es la función sucesor, por lo que
-$f$ es la función definida recursivamente tal que $f(0)=a$ y $f(n+1)=g(f(n))$.
-
-En una categoría cartesiana cerrada, un ONN permite también hacer recursión con parámetros,
-es decir, definir funciones usando que $f(a,0)=g(a)$ y $f(a,n+1)=h(a,f(a,n))$, ver \cite{johnstone2002sketches}.
-
-\begin{proposition}[label=prop:onncoproducto]
-  Sea $(N,o,s)$ un ONN en una categoría $\mathcal{C}$ con coproductos binarios, entonces
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{o} & N & N\ar[swap]{l}{s}
-    \end{tikzcd}
-  \end{equation*}
-  es un coproducto.
-\end{proposition}
-\begin{proof}
-  La demostración se resume en que el ONN es el objeto inicial de la categoría de T-álgebras con
-  $T\colon \mathcal{C}\to \mathcal{C}$ el endofuntor $1+(-)$. Dada una T-álgebra $(A,a)$, con $a\colon 1+A\to A$,
-  por definición de coproducto tenemos $i_1\colon 1\to 1+A$ e $i_A\colon A\to
-  1+A$, entonces existe una única $f\colon N\to A$ que hace conmutar al siguiente diagrama:
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{o}\ar[swap]{rd}{ai_1} & N\ar[dashed]{d}{f}\ar{r}{s} & N\ar[dashed]{d}{f} \\
-      & A\ar[swap]{r}{ai_A} & A.
-    \end{tikzcd}
-  \end{equation*}
-  Para que $f$ realmente sea un morfismo entre $(N,[o,s]\colon 1+N\to N)$ y
-  $(A,a\colon 1+A\to A)$ necesitamos que $f[o,s]=aT(f)$, lo cual podemos argumentar con los diagramas:
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{i_1}\ar[swap]{rdd}{ai_1}\ar{rd}{o} & 1+N\ar{d}{[o,s]} & N\ar[swap]{l}{i_N}\ar{ldd}{fs}\ar{ld}{s} & {} & 1\ar{r}{i_1}\ar[swap]{rdd}{ai_1}\ar{rd}{i_1} & 1+N\ar[swap]{d}{Tf} & N\ar[swap]{l}{i_N}\ar{ldd}{fs}\ar[swap]{ld}{i_Af} \\
-        & N\ar{d}{f} & {} & {} & {} & 1+A\ar{d}{a} & {} \\
-        & A, & {} & {} & {} & A. & {}
-    \end{tikzcd}
-  \end{equation*}
-  La construcción de $f$ nos permite concluir que los diagramas son conmutativos, así que
-  por la propiedad universal del coproducto obtenemos lo que buscábamos y por tanto $(N,[o,s])$ es el
-  objeto inicial de las T-álgebras. Pero el morfismo estructural de una T-álgebra inicial es un isomorfismo,
-  gracias a que $(TN, T[o,s])$ es también una T-álgebra y no es difícil verificar que el morfismo inducido $g\colon N\to TN$ es
-  inverso por ambos lados de $[o,s]$ (en general, del morfismo estructural de
-  una T-álgebra inicial, ver \cite{johnstone2002sketches}).
-  De esta manera, $N\cong 1+N$.
-\end{proof}
-
-\begin{definition}[label=def:predecesor]
-  En una categoría con ONN y productos binarios, es posible definir al morfismo predecesor
-  como el único $p\colon N\to N$ que hace conmutar al siguiente diagrama:
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{o}\ar[swap]{rd}{o\times o} & N\ar[dashed]{d}{(\id,p)}\ar{r}{s} & N\ar[dashed]{d}{(\id,p)} \\
-      & N\times N\ar[swap]{r}{(s\pi_1,\pi_1)} & N\times N.
-    \end{tikzcd}
-  \end{equation*}
-\end{definition}
-
-De manera informal, la conmutatividad del diagrama nos dice que $p(0)=0$ y $p(n+1)=n$.
-
-\begin{proposition}[label=prop:sucesormono]
-  Sea $(N,o,s)$ un ONN en una categoría con productos binarios, entonces $s$ es un monomorfismo.
-\end{proposition}
-\begin{proof}
-  Sea $p\colon N\to N$ el predecesor de~\ref{def:predecesor}, notemos en la construcción de $p$ que
-  la conmutatividad en la segunda entrada dice que $ps=\pi_1(\id_N,p)=\id_N$. Por tanto,
-  $s$ tiene retracto y así es mono.
-\end{proof}
-
-\begin{proposition}[label=prop:complementosucesor]
-  Sea $(N,o,s)$ un ONN en un topos, entonces $o$ es el complemento de $s$ en $\sub(N)$.
-\end{proposition}
-\begin{proof}
-  Ya vimos que $s$ es mono en \ref{prop:sucesormono} y $o$ es trivialmente mono. Por \ref{prop:onncoproducto}
-  $N\cong 1+N$, pero en un topos los coproductos son disjuntos, y por tanto $o$ es el complemento de $s$.
-\end{proof}
-
-\begin{proposition}
-  En toda categoría con ONN podemos hacer ``inducción'', es decir, si $m\colon N'\to N$ es un subobjeto
-  tal que tanto $o$ como la restricción de $s$ a $N'$ se factorizan a través de $N'$, entonces $N'\cong N$.
-\end{proposition}
-\begin{proof}
-  Sean $o'\colon 1\to N'$ y $s'\colon N'\to N'$ las factorizaciones, por la propiedad universal del ONN, existe un único 
-  morfismo $f\colon N\to N'$ tal que el siguiente diagrama es conmutativo.
-  \begin{equation*}
-    \begin{tikzcd}
-      1\ar{r}{o}\ar{rd}{o'}\ar[swap]{rdd}{o} & N\ar{d}{f}\ar{r}{s} & N\ar{d}{f} \\
-      & N'\ar{r}{s'}\ar{d}{m} & N'\ar{d}{m} \\
-      & N\ar{r}{s} & N.
-    \end{tikzcd}
-  \end{equation*}
-  Por lo que $mf\colon N\to N'\to N$ tiene que ser la identidad en $N$, pero esto implica que $m$ además de ser mono tiene
-  inverso por la derecha, así que $m$ es un isomorfismo.
-\end{proof}
-
 \begin{definition}
     Un topos es bien punteado si
     \begin{itemize}
@@ -317,4 +211,121 @@ así como booleano no implica bivaluado, con ejemplos más sencillos y abundante
 
 Con esta proposición nos damos cuenta que la diferencia entre los axiomas de Mclarty y ETCS es si 
 se asume o no el axioma de Elección.
+
+\section{Objeto de Números Naturales}
+\begin{definition}
+  Un objeto de números naturales (ONN) en una categoría con objeto terminal, es una tercia $(N,o,s)$
+  donde $N$ es un objeto de la categoría, $o\colon 1\to N$ y $s\colon N\to N$ son morfismos tales que para todo
+  objeto $A$ y morfismos $a\colon 1\to A$ y $g\colon A\to A$ existe un único morfismo $f\colon N\to A$ tal que
+  el siguiente diagrama conmuta:
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{o}\ar[swap]{rd}{a} & N\ar{d}{f}\ar{r}{s} & N\ar{d}{f} \\
+      & A\ar[swap]{r}{g} & A.
+    \end{tikzcd}
+  \end{equation*}
+\end{definition}
+
+Intuitivamente, la flecha $o$ de la definición señala al cero y $s$ es la función sucesor, por lo que
+la existencia de $o$ y $s$ es análoga a los primeros dos axiomas de la teoría de Peano, mientras que 
+la conmutatividad del diagrama dice que $f$ es la función definida recursivamente tal que $f(0)=a$ y $f(n+1)=g(f(n))$.
+
+En una categoría cartesiana cerrada, un ONN permite también hacer recursión con parámetros,
+es decir, definir funciones usando que $f(a,0)=g(a)$ y $f(a,n+1)=h(a,f(a,n))$, ver \cite{johnstone2002sketches}.
+
+\begin{proposition}[label=prop:onncoproducto]
+  Sea $(N,o,s)$ un ONN en una categoría $\mathcal{C}$ con coproductos binarios, entonces
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{o} & N & N\ar[swap]{l}{s}
+    \end{tikzcd}
+  \end{equation*}
+  es un coproducto.
+\end{proposition}
+\begin{proof}
+  La demostración se resume en que el ONN es el objeto inicial de la categoría de T-álgebras con
+  $T\colon \mathcal{C}\to \mathcal{C}$ el endofuntor $1+(-)$. Dada una T-álgebra $(A,a)$, con $a\colon 1+A\to A$,
+  por definición de coproducto tenemos $i_1\colon 1\to 1+A$ e $i_A\colon A\to
+  1+A$, entonces existe una única $f\colon N\to A$ que hace conmutar al siguiente diagrama:
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{o}\ar[swap]{rd}{ai_1} & N\ar[dashed]{d}{f}\ar{r}{s} & N\ar[dashed]{d}{f} \\
+      & A\ar[swap]{r}{ai_A} & A.
+    \end{tikzcd}
+  \end{equation*}
+  Para que $f$ realmente sea un morfismo entre $(N,[o,s]\colon 1+N\to N)$ y
+  $(A,a\colon 1+A\to A)$ necesitamos que $f[o,s]=aT(f)$, lo cual podemos argumentar con los diagramas:
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{i_1}\ar[swap]{rdd}{ai_1}\ar{rd}{o} & 1+N\ar{d}{[o,s]} & N\ar[swap]{l}{i_N}\ar{ldd}{fs}\ar{ld}{s} & {} & 1\ar{r}{i_1}\ar[swap]{rdd}{ai_1}\ar{rd}{i_1} & 1+N\ar[swap]{d}{Tf} & N\ar[swap]{l}{i_N}\ar{ldd}{fs}\ar[swap]{ld}{i_Af} \\
+        & N\ar{d}{f} & {} & {} & {} & 1+A\ar{d}{a} & {} \\
+        & A, & {} & {} & {} & A. & {}
+    \end{tikzcd}
+  \end{equation*}
+  La construcción de $f$ nos permite concluir que los diagramas son conmutativos, así que
+  por la propiedad universal del coproducto obtenemos lo que buscábamos y por tanto $(N,[o,s])$ es el
+  objeto inicial de las T-álgebras. Pero el morfismo estructural de una T-álgebra inicial es un isomorfismo,
+  gracias a que $(TN, T[o,s])$ es también una T-álgebra y no es difícil verificar que el morfismo inducido $g\colon N\to TN$ es
+  inverso por ambos lados de $[o,s]$ (en general, del morfismo estructural de
+  una T-álgebra inicial, ver \cite{johnstone2002sketches}).
+  De esta manera, $N\cong 1+N$.
+\end{proof}
+
+\begin{definition}[label=def:predecesor]
+  En una categoría con ONN y productos binarios, es posible definir al morfismo predecesor
+  como el único $p\colon N\to N$ que hace conmutar al siguiente diagrama:
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{o}\ar[swap]{rd}{o\times o} & N\ar[dashed]{d}{(\id,p)}\ar{r}{s} & N\ar[dashed]{d}{(\id,p)} \\
+      & N\times N\ar[swap]{r}{(s\pi_1,\pi_1)} & N\times N.
+    \end{tikzcd}
+  \end{equation*}
+\end{definition}
+
+De manera informal, la conmutatividad del diagrama nos dice que $p(0)=0$ y $p(n+1)=n$.
+
+\begin{proposition}[label=prop:sucesormono]
+  Sea $(N,o,s)$ un ONN en una categoría con productos binarios, entonces $s$ es un monomorfismo.
+\end{proposition}
+\begin{proof}
+  Sea $p\colon N\to N$ el predecesor de~\ref{def:predecesor}, notemos en la construcción de $p$ que
+  la conmutatividad en la segunda entrada dice que $ps=\pi_1(\id_N,p)=\id_N$. Por tanto,
+  $s$ tiene retracto y debe ser mono.
+\end{proof}
+
+Es decir, basta con tener productos binarios para que un ONN cumpla con el cuarto axioma de Peano,
+la inyectividad del sucesor.
+
+\begin{proposition}[label=prop:complementosucesor]
+  Sea $(N,o,s)$ un ONN en un topos, entonces $o$ es el complemento de $s$ en $\sub(N)$.
+\end{proposition}
+\begin{proof}
+  Ya vimos que $s$ es mono en \ref{prop:sucesormono} y $o$ es trivialmente mono. Por \ref{prop:onncoproducto}
+  $N\cong 1+N$, pero en un topos los coproductos son disjuntos, y por tanto $o$ es el complemento de $s$.
+\end{proof}
+
+Esto es una versión categórica del tercer axioma de Peano, $o$ y $s$ conforman a todo $N$,
+pero su intersección el objeto inicial, entonces $0$ no esta en la imagen de la función sucesor.
+Respecto al quinto axioma tenemos a la siguiente proposición.
+
+\begin{proposition}
+  En toda categoría con ONN podemos hacer ``inducción'', es decir, si $m\colon N'\to N$ es un subobjeto
+  tal que tanto $o$ como la restricción de $s$ a $N'$ se factorizan a través de $N'$, entonces $N'\cong N$.
+\end{proposition}
+\begin{proof}
+  Sean $o'\colon 1\to N'$ y $s'\colon N'\to N'$ las factorizaciones, por la propiedad universal del ONN, existe un único 
+  morfismo $f\colon N\to N'$ tal que el siguiente diagrama es conmutativo.
+  \begin{equation*}
+    \begin{tikzcd}
+      1\ar{r}{o}\ar{rd}{o'}\ar[swap]{rdd}{o} & N\ar{d}{f}\ar{r}{s} & N\ar{d}{f} \\
+      & N'\ar{r}{s'}\ar{d}{m} & N'\ar{d}{m} \\
+      & N\ar{r}{s} & N.
+    \end{tikzcd}
+  \end{equation*}
+  Por lo que $mf\colon N\to N'\to N$ tiene que ser la identidad en $N$, pero esto implica que $m$ además de ser mono tiene
+  inverso por la derecha, así que $m$ es un isomorfismo.
+\end{proof}
+
+Así que un ONN en un topos satisface los postulados de la axiomática de Peano para los números naturales,
+justificando su nombre y que se utilice como sustituto del axioma de Infinito.
 
