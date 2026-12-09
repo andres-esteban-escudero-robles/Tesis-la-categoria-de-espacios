@@ -49,5 +49,6 @@
     "latex-workshop.latex.recipe.default": "first",
 
     // Opcional: que no compile en cada guardado, solo al cambiar de archivo o manualmente
-    "latex-workshop.latex.autoBuild.run": "onFileChange"
+    "latex-workshop.latex.autoBuild.run": "onFileChange",
+    "cSpell.language": "es-MX,es-ES"
 }
