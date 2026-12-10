@@ -133,11 +133,11 @@ Sea $f(x) = 5x^2+3$. En ese caso, $f(x+d)=5(x^2+2xd+d^2)+3=5x^2+3+df'(x)$, enton
 Por tanto, $f'(x)=10x$.
 
 Con axiomas más fuertes podemos introducir números transcendentales y por ejemplo, a la función seno. Para encontrar
-la derivada de $seno(x)$, debemos evaluar $seno(a+d)=seno(a)\cdot cos(d)+cos(a)\cdot seno(d)$ con $a\in R$ y $d\in D$. Entonces queremos
-saber cuanto valen $cos(d)$ y $seno(d)$, así que hay que considerar un triángulo rectángulo con un ángulo tan pequeño
+la derivada de $\sen(x)$, debemos evaluar $\sen(a+d)=\sen(a)\cdot \cos(d)+\cos(a)\cdot \sen(d)$ con $a\in R$ y $d\in D$. Entonces queremos
+saber cuanto valen $\cos(d)$ y $\sen(d)$, así que hay que considerar un triángulo rectángulo con un ángulo tan pequeño
 que vale $d$. Pero a escalas infinitesimales, el círculo se ve como una línea recta, es decir, la longitud de arco para
 trazar el ángulo $d$ es tan pequeña que el arco en realidad es una recta y por tanto, si trazamos el triángulo en un círculo unitario, el cateto opuesto al ángulo $d$ también mide $d$.
-Ahora, si la hipotenusa es de longitud 1, lo anterior implica que $seno(d)=d$ y $cos(d)=\sqrt{1^2-d^2}=1$. Por lo tanto, $seno(a+d)=seno(a)+d\cdot cos(a)$ y $seno'(a)=cos(a)$
+Ahora, si la hipotenusa es de longitud 1, lo anterior implica que $\sen(d)=d$ y $\cos(d)=\sqrt{1^2-d^2}=1$. Por lo tanto, $\sen(a+d)=\sen(a)+d\cdot \cos(a)$ y $\sen'(a)=\cos(a)$
 para toda $a\in R$ por \ref{def:derivada}.
 
 \begin{center}
@@ -151,32 +151,3 @@ para toda $a\in R$ por \ref{def:derivada}.
     \node at (5.2,2) {$d$};
   \end{tikzpicture}
 \end{center}
-
-\section{Más axiomas para Espacios}
-
-\begin{definition}
-  Un espacio $E$ es discreto si y solo si es decidible, es decir, $(x=y) \lor \lnot(x = y)$ es verdad con $x,y$ variables
-  variando sobre $E$.
-\end{definition}
-
-Mclarty le pide más axiomas a Espacios.
-
-\begin{axioma}
-Existe un espacio $N$ que es un objeto de números naturales.
-\end{axioma}
-
-Se puede demostrar que $N$ es es un espacio discreto.
-
-\begin{definition}
-Los puntos de un espacio $E$ son sus elementos globales, morfismos de la forma $1\to E$
-\end{definition}
-
-\begin{axioma}
-Para todo espacio $E$, o $E \cong  0 $ o bien $E$ tiene al menos un punto.
-\end{axioma}
-
-Esto implica que si $b_1, b_2\in B$ entonces $(b_1=b_2)\lor \lnot(b_1=b_2)$ es verdad incluso si $B$ no es discreto.
-
-\begin{axioma}
-Todo espacio $E$ tiene un único (salvo isomorfismo) subespacio $c_E\colon\Gamma E\to E$ discreto tal que todo punto de $E$ está en $\Gamma E$. 
-\end{axioma} 
